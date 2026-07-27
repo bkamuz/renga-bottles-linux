@@ -25,9 +25,10 @@ VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 
 На слабой встроенной графике медленная работа ожидаема.
 
-### Reduced Functionality Mode / License: None
+### Guardant
 
-Guardant Control Center из Wine часто недоступен. Для полной функциональности нужна нормальная схема лицензирования на Windows (ПК, VM или поддержка вендора).
+> [!WARNING]
+> **Guardant** в этом рецепте **не тестировался**. Работа лицензирования через Wine не проверена.
 
 ### Ошибки gpedit / BrowseForGPO
 
@@ -72,9 +73,10 @@ If tearing appears, set `dxgi.syncInterval = 1` in `dxvk.conf`.
 
 Weak integrated GPUs will still feel slow; this is expected.
 
-### Reduced Functionality Mode / License: None
+### Guardant
 
-Guardant Control Center often cannot be reached from Wine. Use a real Windows license path for full features.
+> [!WARNING]
+> **Guardant** has **not been tested** with this recipe. Licensing under Wine is unverified.
 
 ### Stub errors about gpedit / BrowseForGPO
 

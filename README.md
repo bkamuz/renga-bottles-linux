@@ -61,8 +61,11 @@ cd renga-bottles-linux
 ## Лицензии
 
 - **Этот репозиторий:** MIT (см. [LICENSE](LICENSE)) — только наши скрипты и конфиги.
-- **Renga:** коммерческий продукт Renga Software / ASCON. Установщик и лицензию берите у вендора. Без лицензии обычно включается **Reduced Functionality Mode**; Guardant из Wine часто недоступен.
+- **Renga:** коммерческий продукт Renga Software / ASCON. Установщик берите у вендора.
 - **vcrun / шрифты:** подтягивает winetricks с Microsoft; здесь не распространяются.
+
+> [!WARNING]
+> **Guardant** (лицензирование Renga) в этом рецепте **не тестировался**. Работа с ключами / Control Center через Wine пока не проверена.
 
 ## Советы по хосту
 
@@ -148,8 +151,11 @@ Step-by-step scripts remain under `scripts/`.
 ## License notes
 
 - **This repo:** MIT (see [LICENSE](LICENSE)) — our scripts/configs only.
-- **Renga:** commercial product of Renga Software / ASCON. Get the installer and license from the vendor. Without a license you typically get **Reduced Functionality Mode**; Guardant often fails under Wine.
+- **Renga:** commercial product of Renga Software / ASCON. Get the installer from the vendor.
 - **vcrun / fonts:** fetched by winetricks from Microsoft; not redistributed here.
+
+> [!WARNING]
+> **Guardant** (Renga licensing) has **not been tested** with this recipe. Key / Control Center behaviour under Wine is unverified.
 
 ## Host tips
 
