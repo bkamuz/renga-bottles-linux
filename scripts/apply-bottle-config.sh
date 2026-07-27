@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply recipe configs to an existing Bottles bottle named Renga.
+# Apply project configs to an existing Bottles bottle named Renga.
 # Installs DXVK 2.4.1 DLLs, copies dxvk.conf / Settings.ini, patches bottle.yml.
 set -euo pipefail
 
@@ -86,7 +86,7 @@ fi
 # Preserve Creation_Date / External_Programs path quirks if bottle.yml exists:
 # Prefer merging key fields into existing yml rather than full overwrite when possible.
 if [[ -f "$BOTTLE/bottle.yml" ]]; then
-  cp -a "$BOTTLE/bottle.yml" "$BOTTLE/bottle.yml.bak-recipe"
+  cp -a "$BOTTLE/bottle.yml" "$BOTTLE/bottle.yml.bak-setup"
   python3 - "$BOTTLE/bottle.yml" "$TMP" "$BOTTLE/dxvk.conf" "$need_hasvk" <<'PY'
 import re, sys
 from pathlib import Path
@@ -150,7 +150,7 @@ else:
     )
 
 yml_path.write_text(text)
-print("Patched existing bottle.yml (backup: bottle.yml.bak-recipe)")
+print("Patched existing bottle.yml (backup: bottle.yml.bak-setup)")
 PY
 else
   cp -a "$TMP" "$BOTTLE/bottle.yml"
@@ -169,7 +169,7 @@ sed -i "s|__BOTTLE_ROOT__|$BOTTLE|g" "$LAUNCH" 2>/dev/null || true
 ln -sfn "$LAUNCH" "$HOME/.local/bin/renga" 2>/dev/null || true
 
 echo
-echo "Applied recipe to bottle '$BOTTLE_NAME'."
+echo "Applied configs to bottle '$BOTTLE_NAME'."
 echo "Recommended deps (download Microsoft bits via winetricks — not shipped here):"
 echo "  vcrun2022, corefonts, tahoma"
 echo "Launch: $LAUNCH   or: scripts/launch-renga.sh"

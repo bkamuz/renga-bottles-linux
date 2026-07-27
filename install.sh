@@ -24,7 +24,7 @@ LAUNCH_AFTER=0
 
 usage() {
   cat <<'EOF'
-Установка Renga Professional через Flatpak Bottles (рецепт renga-bottles-linux).
+Установка Renga Professional через Flatpak Bottles (проект renga-bottles-linux).
 
 Usage: install.sh [options]
 
@@ -209,8 +209,8 @@ elif ask_yn "Установить vcrun2022, corefonts, tahoma через winetr
   " || warn "winetricks завершился с ошибкой — при необходимости поставьте зависимости вручную"
 fi
 
-# --- Apply recipe ---
-log "Применяю конфиги рецепта..."
+# --- Apply configs ---
+log "Применяю настройки..."
 USE_HASVK="$USE_HASVK" BOTTLE_NAME="$BOTTLE_NAME" "$REPO_ROOT/scripts/apply-bottle-config.sh"
 
 # --- Launcher ---

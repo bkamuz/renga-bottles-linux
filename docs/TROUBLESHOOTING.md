@@ -19,7 +19,7 @@ VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 
 ### Лаги мыши / подтормаживания
 
-В рецепте по умолчанию: `sync: esync`, `mouse_warp: false`, `dxgi.syncInterval = 0`, `CachedDrawingBufferCount=4`.
+По умолчанию в этой настройке: `sync: esync`, `mouse_warp: false`, `dxgi.syncInterval = 0`, `CachedDrawingBufferCount=4`.
 
 Если появится тиринг — в `dxvk.conf` поставьте `dxgi.syncInterval = 1`.
 
@@ -28,7 +28,7 @@ VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 ### Guardant
 
 > [!WARNING]
-> **Guardant** в этом рецепте **не тестировался**. Работа лицензирования через Wine не проверена.
+> **Guardant** в этой установке **не тестировался**. Работа лицензирования через Wine не проверена.
 
 ### Ошибки gpedit / BrowseForGPO
 
@@ -67,7 +67,7 @@ Set the **Linux desktop UI scale to 100%**. Bottle `custom_dpi` alone did not fi
 
 ### Mouse lag / stutter
 
-Recipe defaults: `sync: esync`, `mouse_warp: false`, `dxgi.syncInterval = 0`, `CachedDrawingBufferCount=4`.
+Defaults in this setup: `sync: esync`, `mouse_warp: false`, `dxgi.syncInterval = 0`, `CachedDrawingBufferCount=4`.
 
 If tearing appears, set `dxgi.syncInterval = 1` in `dxvk.conf`.
 
@@ -76,7 +76,7 @@ Weak integrated GPUs will still feel slow; this is expected.
 ### Guardant
 
 > [!WARNING]
-> **Guardant** has **not been tested** with this recipe. Licensing under Wine is unverified.
+> **Guardant** has **not been tested** with this setup. Licensing under Wine is unverified.
 
 ### Stub errors about gpedit / BrowseForGPO
 

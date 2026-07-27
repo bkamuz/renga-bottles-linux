@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch Renga Professional via Flatpak Bottles with recipe env.
+# Launch Renga Professional via Flatpak Bottles with project env.
 set -euo pipefail
 
 BOTTLES_DATA="${BOTTLES_DATA:-$HOME/.var/app/com.usebottles.bottles/data/bottles}"

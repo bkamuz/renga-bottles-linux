@@ -1,4 +1,4 @@
-# Renga Professional на Linux (рецепт Bottles)
+# Renga Professional на Linux (Bottles)
 
 Воспроизводимая связка **Bottles + Wine-GE + DXVK** для [Renga BIM](https://rengabim.com/) в Linux.
 Проверено на **Intel Iris 6100 (Broadwell)**.
@@ -31,7 +31,7 @@
 curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
 ```
 
-Скрипт ставит Bottles (если нужно), Wine-GE, DXVK, создаёт bottle, качает официальный ZIP Renga, ставит MSI и winetricks-зависимости, применяет рецепт и ставит команду `renga` в `~/bin`.
+Скрипт ставит Bottles (если нужно), Wine-GE, DXVK, создаёт bottle, качает официальный ZIP Renga, ставит MSI и winetricks-зависимости, применяет настройки и ставит команду `renga` в `~/bin`.
 
 После установки:
 
@@ -65,7 +65,7 @@ cd renga-bottles-linux
 - **vcrun / шрифты:** подтягивает winetricks с Microsoft; здесь не распространяются.
 
 > [!WARNING]
-> **Guardant** (лицензирование Renga) в этом рецепте **не тестировался**. Работа с ключами / Control Center через Wine пока не проверена.
+> **Guardant** (лицензирование Renga) в этой установке **не тестировался**. Работа с ключами / Control Center через Wine пока не проверена.
 
 ## Советы по хосту
 
@@ -84,11 +84,11 @@ docs/        TROUBLESHOOTING.md
 
 ## Отказ от ответственности
 
-Неофициальный community-рецепт. Renga ориентирована на Windows; совместимость с Wine — best effort и может ломаться на новых версиях. Для продакшена надёжнее Windows или VM.
+Неофициальная инструкция. Renga ориентирована на Windows; совместимость с Wine — best effort и может ломаться на новых версиях. Для продакшена надёжнее Windows или VM.
 
 ---
 
-# Renga Professional on Linux (Bottles recipe)
+# Renga Professional on Linux (Bottles)
 
 Reproducible **Bottles + Wine-GE + DXVK** setup for [Renga BIM](https://rengabim.com/) on Linux.
 Validated on **Intel Iris 6100 (Broadwell)**.
@@ -121,7 +121,7 @@ Primary — one line (clones the repo and installs everything non-interactively)
 curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
 ```
 
-The script installs Bottles if needed, Wine-GE, DXVK, creates the bottle, downloads the official Renga ZIP, runs the MSI and winetricks deps, applies the recipe, and installs `~/bin/renga`.
+The script installs Bottles if needed, Wine-GE, DXVK, creates the bottle, downloads the official Renga ZIP, runs the MSI and winetricks deps, applies the configs, and installs `~/bin/renga`.
 
 Then:
 
@@ -155,7 +155,7 @@ Step-by-step scripts remain under `scripts/`.
 - **vcrun / fonts:** fetched by winetricks from Microsoft; not redistributed here.
 
 > [!WARNING]
-> **Guardant** (Renga licensing) has **not been tested** with this recipe. Key / Control Center behaviour under Wine is unverified.
+> **Guardant** (Renga licensing) has **not been tested** with this setup. Key / Control Center behaviour under Wine is unverified.
 
 ## Host tips
 
@@ -174,4 +174,4 @@ docs/        TROUBLESHOOTING.md
 
 ## Disclaimer
 
-Unofficial community recipe. Renga is Windows-oriented CAD/BIM software; Wine compatibility is best-effort and may regress with new builds. Prefer a Windows machine or VM for production work.
+Unofficial guide. Renga is Windows-oriented CAD/BIM software; Wine compatibility is best-effort and may regress with new builds. Prefer a Windows machine or VM for production work.
