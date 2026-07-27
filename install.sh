@@ -35,11 +35,13 @@ Usage: install.sh [options]
   --launch           После установки запустить Renga
   -h, --help         Справка
 
-Примеры:
-  git clone https://github.com/bkamuz/renga-bottles-linux.git
-  cd renga-bottles-linux && ./install.sh -y
-
+Основной способ:
   curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
+
+Дополнительно:
+  git clone https://github.com/bkamuz/renga-bottles-linux.git
+  cd renga-bottles-linux && ./install.sh        # интерактивно
+  ./install.sh -y                               # локально без вопросов
 EOF
 }
 

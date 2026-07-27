@@ -23,25 +23,9 @@
 | Wine sync | `esync` |
 | Масштаб рабочего стола | **100%** (HiDPI / 200% часто ломает панели UI) |
 
-## Быстрый старт (одна команда)
+## Быстрый старт
 
-Интерактивно (будет спрашивать подтверждения):
-
-```bash
-git clone https://github.com/bkamuz/renga-bottles-linux.git
-cd renga-bottles-linux
-./install.sh
-```
-
-Всё сразу без вопросов (`-y` / `--yes` / `--all`):
-
-```bash
-git clone https://github.com/bkamuz/renga-bottles-linux.git
-cd renga-bottles-linux
-./install.sh -y
-```
-
-Или одной строкой без предварительного clone:
+Основной способ — одна строка (клонирует репозиторий, ставит всё без вопросов):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
@@ -55,9 +39,25 @@ curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/ins
 renga
 ```
 
-Полезные флаги: `--hasvk=no` (современный GPU), `--skip-renga`, `--skip-deps`, `--launch`.
+### Дополнительно
 
-Пошаговая ручная установка — в `scripts/` (`install-components.sh`, `download-renga.sh`, `apply-bottle-config.sh`, `launch-renga.sh`).
+Интерактивно (с подтверждениями):
+
+```bash
+git clone https://github.com/bkamuz/renga-bottles-linux.git
+cd renga-bottles-linux
+./install.sh
+```
+
+Локально без вопросов (если репозиторий уже склонирован):
+
+```bash
+./install.sh -y
+```
+
+Флаги: `--hasvk=no` (современный GPU), `--skip-renga`, `--skip-deps`, `--launch`.
+
+Пошаговые скрипты — в `scripts/` (`install-components.sh`, `download-renga.sh`, `apply-bottle-config.sh`, `launch-renga.sh`).
 ## Лицензии
 
 - **Этот репозиторий:** MIT (см. [LICENSE](LICENSE)) — только наши скрипты и конфиги.
@@ -110,25 +110,9 @@ Download those separately under their own licenses.
 | Wine sync | `esync` |
 | Host display | **UI scale 100%** (HiDPI scale often breaks panels) |
 
-## Quick start (one command)
+## Quick start
 
-Interactive prompts:
-
-```bash
-git clone https://github.com/bkamuz/renga-bottles-linux.git
-cd renga-bottles-linux
-./install.sh
-```
-
-Non-interactive (`-y` / `--yes` / `--all`):
-
-```bash
-git clone https://github.com/bkamuz/renga-bottles-linux.git
-cd renga-bottles-linux
-./install.sh -y
-```
-
-One-liner (clones the repo for you):
+Primary — one line (clones the repo and installs everything non-interactively):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
@@ -140,6 +124,22 @@ Then:
 
 ```bash
 renga
+```
+
+### Additional
+
+Interactive prompts:
+
+```bash
+git clone https://github.com/bkamuz/renga-bottles-linux.git
+cd renga-bottles-linux
+./install.sh
+```
+
+Local non-interactive (repo already cloned):
+
+```bash
+./install.sh -y
 ```
 
 Flags: `--hasvk=no` (modern GPU), `--skip-renga`, `--skip-deps`, `--launch`.
