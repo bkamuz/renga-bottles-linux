@@ -1,0 +1,11 @@
+# Ignore local / downloaded binaries (never commit)
+*.msi
+*.exe
+*.zip
+*.tar.gz
+*.tar.xz
+*.dll
+RengaInstall/
+RengaProfessional/
+*.log
+.DS_Store
