@@ -53,7 +53,4 @@ else
 fi
 
 echo
-echo "Done. Next:"
-echo "  1. Create an Application bottle named Renga in Bottles (Windows 10)."
-echo "  2. Install Renga via scripts/download-renga.sh + MSI in the bottle."
-echo "  3. Run scripts/apply-bottle-config.sh"
+echo "Done. Next: ./install.sh   (or apply-bottle-config.sh if the bottle already exists)"
