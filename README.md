@@ -23,44 +23,41 @@
 | Wine sync | `esync` |
 | Масштаб рабочего стола | **100%** (HiDPI / 200% часто ломает панели UI) |
 
-## Быстрый старт
+## Быстрый старт (одна команда)
+
+Интерактивно (будет спрашивать подтверждения):
 
 ```bash
 git clone https://github.com/bkamuz/renga-bottles-linux.git
 cd renga-bottles-linux
-chmod +x scripts/*.sh
-
-# 1) Flatpak Bottles
-flatpak install -y flathub com.usebottles.bottles
-flatpak override --user --filesystem=home com.usebottles.bottles
-
-# 2) Открытый runner + DXVK в каталоги данных Bottles
-./scripts/install-components.sh
-
-# 3) В GUI Bottles создайте bottle: Application, имя "Renga", Windows 10
-
-# 4) Скачайте Renga (официальный ZIP — лицензия / trial у вендора)
-./scripts/download-renga.sh
-# Распакуйте и установите MSI в bottle (Bottles → Run executable или bottles-cli)
-
-# 5) Зависимости через winetricks в bottle (качаются с серверов Microsoft):
-#    vcrun2022, corefonts, tahoma
-
-# 6) Примените рецепт (DLL DXVK, dxvk.conf, bottle.yml, Settings.ini, лаунчер)
-./scripts/apply-bottle-config.sh
-
-# 7) Запуск
-./scripts/launch-renga.sh
-# или: cp scripts/launch-renga.sh ~/bin/renga && chmod +x ~/bin/renga
+./install.sh
 ```
 
-На **современных GPU** (не Broadwell):
+Всё сразу без вопросов (`-y` / `--yes` / `--all`):
 
 ```bash
-USE_HASVK=no ./scripts/apply-bottle-config.sh
-RENGA_USE_HASVK=no ./scripts/launch-renga.sh
+git clone https://github.com/bkamuz/renga-bottles-linux.git
+cd renga-bottles-linux
+./install.sh -y
 ```
 
+Или одной строкой без предварительного clone:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
+```
+
+Скрипт ставит Bottles (если нужно), Wine-GE, DXVK, создаёт bottle, качает официальный ZIP Renga, ставит MSI и winetricks-зависимости, применяет рецепт и ставит команду `renga` в `~/bin`.
+
+После установки:
+
+```bash
+renga
+```
+
+Полезные флаги: `--hasvk=no` (современный GPU), `--skip-renga`, `--skip-deps`, `--launch`.
+
+Пошаговая ручная установка — в `scripts/` (`install-components.sh`, `download-renga.sh`, `apply-bottle-config.sh`, `launch-renga.sh`).
 ## Лицензии
 
 - **Этот репозиторий:** MIT (см. [LICENSE](LICENSE)) — только наши скрипты и конфиги.
@@ -76,9 +73,10 @@ RENGA_USE_HASVK=no ./scripts/launch-renga.sh
 ## Структура
 
 ```
-configs/   dxvk.conf, Settings.ini, bottle.yml.template
-scripts/   install-components, download-renga, apply-bottle-config, launch-renga
-docs/      TROUBLESHOOTING.md
+install.sh   единый установщик (-y / интерактив)
+configs/     dxvk.conf, Settings.ini, bottle.yml.template
+scripts/     шаги по отдельности + launch-renga
+docs/        TROUBLESHOOTING.md
 ```
 
 ## Отказ от ответственности
@@ -112,44 +110,41 @@ Download those separately under their own licenses.
 | Wine sync | `esync` |
 | Host display | **UI scale 100%** (HiDPI scale often breaks panels) |
 
-## Quick start
+## Quick start (one command)
+
+Interactive prompts:
 
 ```bash
 git clone https://github.com/bkamuz/renga-bottles-linux.git
 cd renga-bottles-linux
-chmod +x scripts/*.sh
-
-# 1) Flatpak Bottles
-flatpak install -y flathub com.usebottles.bottles
-flatpak override --user --filesystem=home com.usebottles.bottles
-
-# 2) Open-source runner + DXVK into Bottles data dirs
-./scripts/install-components.sh
-
-# 3) Create bottle in Bottles GUI: Application, name "Renga", Windows 10
-
-# 4) Download Renga (official ZIP — your license / trial)
-./scripts/download-renga.sh
-# Unzip and install the MSI into the bottle (Bottles → Run executable, or bottles-cli)
-
-# 5) Dependencies (winetricks inside the bottle; downloads Microsoft packages)
-#    vcrun2022, corefonts, tahoma
-
-# 6) Apply this recipe (DXVK DLLs, dxvk.conf, bottle.yml, Settings.ini, launcher)
-./scripts/apply-bottle-config.sh
-
-# 7) Run
-./scripts/launch-renga.sh
-# or: cp scripts/launch-renga.sh ~/bin/renga && chmod +x ~/bin/renga
+./install.sh
 ```
 
-On **modern GPUs** (not Broadwell):
+Non-interactive (`-y` / `--yes` / `--all`):
 
 ```bash
-USE_HASVK=no ./scripts/apply-bottle-config.sh
-RENGA_USE_HASVK=no ./scripts/launch-renga.sh
+git clone https://github.com/bkamuz/renga-bottles-linux.git
+cd renga-bottles-linux
+./install.sh -y
 ```
 
+One-liner (clones the repo for you):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
+```
+
+The script installs Bottles if needed, Wine-GE, DXVK, creates the bottle, downloads the official Renga ZIP, runs the MSI and winetricks deps, applies the recipe, and installs `~/bin/renga`.
+
+Then:
+
+```bash
+renga
+```
+
+Flags: `--hasvk=no` (modern GPU), `--skip-renga`, `--skip-deps`, `--launch`.
+
+Step-by-step scripts remain under `scripts/`.
 ## License notes
 
 - **This repo:** MIT (see [LICENSE](LICENSE)) — our scripts/configs only.
@@ -165,9 +160,10 @@ RENGA_USE_HASVK=no ./scripts/launch-renga.sh
 ## Layout
 
 ```
-configs/   dxvk.conf, Settings.ini, bottle.yml.template
-scripts/   install-components, download-renga, apply-bottle-config, launch-renga
-docs/      TROUBLESHOOTING.md
+install.sh   one-shot installer (-y / interactive)
+configs/     dxvk.conf, Settings.ini, bottle.yml.template
+scripts/     individual steps + launch-renga
+docs/        TROUBLESHOOTING.md
 ```
 
 ## Disclaimer
