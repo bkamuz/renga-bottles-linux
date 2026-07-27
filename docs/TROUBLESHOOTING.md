@@ -11,17 +11,17 @@ VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 ```
 
-Хостовый путь `intel_hasvk_icd.json` (без `.x86_64`) внутри Flatpak часто **отсутствует**.
+Путь в системе `intel_hasvk_icd.json` (без `.x86_64`) внутри Flatpak часто **отсутствует**.
 
-### Панели UI кривые / двоятся / дёргаются
+### Панели интерфейса кривые / двоятся / дёргаются
 
-Поставьте **масштаб интерфейса Linux на 100%**. Один только `custom_dpi` в bottle в тестах не помог.
+Поставьте **масштаб интерфейса Linux на 100%**. Один только параметр `custom_dpi` в окружении Bottles в тестах не помог.
 
 ### Лаги мыши / подтормаживания
 
 По умолчанию в этой настройке: `sync: esync`, `mouse_warp: false`, `dxgi.syncInterval = 0`, `CachedDrawingBufferCount=4`.
 
-Если появится тиринг — в `dxvk.conf` поставьте `dxgi.syncInterval = 1`.
+Если изображение «рвётся» — в `dxvk.conf` поставьте `dxgi.syncInterval = 1`.
 
 На слабой встроенной графике медленная работа ожидаема.
 
@@ -32,12 +32,12 @@ VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_hasvk_icd.x86_64.json
 
 ### Ошибки gpedit / BrowseForGPO
 
-Иногда нужна заглушка `gpedit.dll`, если установщик или приложение падают на `BrowseForGPO`.
+Иногда нужна заглушка `gpedit.dll`, если установщик или программа падают на вызове `BrowseForGPO`.
 
 ### Откат настроек
 
 - Снова скопируйте `configs/dxvk.conf` и выполните `apply-bottle-config.sh`.
-- Переустановите DLL DXVK 2.4.1 из `~/.var/app/com.usebottles.bottles/data/bottles/dxvk/dxvk-2.4.1/`.
+- Переустановите библиотеки DXVK 2.4.1 из `~/.var/app/com.usebottles.bottles/data/bottles/dxvk/dxvk-2.4.1/`.
 - Не переходите на DXVK 3.x на Iris 6100 без проверки.
 
 ### Проблемы с отрисовкой / DXVK

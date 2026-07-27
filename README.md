@@ -1,37 +1,37 @@
 # Renga Professional на Linux (Bottles)
 
-Воспроизводимая связка **Bottles + Wine-GE + DXVK** для [Renga BIM](https://rengabim.com/) в Linux.
+Инструкция по запуску [Renga](https://rengabim.com/) в Linux через **Bottles**, **Wine-GE** и **DXVK**.
 Проверено на **Intel Iris 6100 (Broadwell)**.
 
-В репозитории только **скрипты и конфиги**. Здесь **нет**:
+В репозитории только **скрипты и настройки**. Здесь **нет**:
 
-- установщиков Renga (MSI / ZIP);
-- Visual C++ Runtime и шрифтов Microsoft;
-- полного дампа Wine-bottle.
+- установщиков Renga (архив MSI / ZIP);
+- библиотек Visual C++ и шрифтов Microsoft;
+- готового окружения Wine целиком.
 
 Всё перечисленное скачивается отдельно, по своим лицензиям.
 
-## Проверенный стек
+## Проверенный набор
 
 | Компонент | Версия / настройка |
 |-----------|-------------------|
 | Bottles | Flatpak `com.usebottles.bottles` |
-| Runner | **Wine-GE 8-26** (`lutris-GE-Proton8-26-x86_64`) |
+| Среда Wine | **Wine-GE 8-26** (`lutris-GE-Proton8-26-x86_64`) |
 | DXVK | **2.4.1** (на Iris не используйте 3.x — нужны возможности Vulkan 1.3) |
-| Vulkan ICD (Iris 6100) | Mesa **HASVK** `intel_hasvk_icd.x86_64.json` (путь внутри Flatpak) |
-| DXVK | `dxgi.presentFromCpu = True` (входит в `configs/dxvk.conf`) |
-| Wine sync | `esync` |
-| Масштаб рабочего стола | **100%** (HiDPI / 200% часто ломает панели UI) |
+| Драйвер Vulkan (Iris 6100) | Mesa **HASVK** `intel_hasvk_icd.x86_64.json` (путь внутри Flatpak) |
+| DXVK | `dxgi.presentFromCpu = True` (в файле `configs/dxvk.conf`) |
+| Синхронизация Wine | `esync` |
+| Масштаб рабочего стола | **100%** (увеличенный масштаб, например 200%, часто ломает панели) |
 
 ## Быстрый старт
 
-Основной способ — одна строка (клонирует репозиторий, ставит всё без вопросов):
+Основной способ — одна строка (скачивает проект и ставит всё без вопросов):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bkamuz/renga-bottles-linux/main/install.sh | bash -s -- -y
 ```
 
-Скрипт ставит Bottles (если нужно), Wine-GE, DXVK, создаёт bottle, качает официальный ZIP Renga, ставит MSI и winetricks-зависимости, применяет настройки и ставит команду `renga` в `~/bin`.
+Скрипт ставит Bottles (если нужно), Wine-GE, DXVK, создаёт окружение, скачивает официальный архив Renga, ставит установщик и зависимости через winetricks, применяет настройки и добавляет команду `renga` в `~/bin`.
 
 После установки:
 
@@ -41,7 +41,7 @@ renga
 
 ### Дополнительно
 
-Интерактивно (с подтверждениями):
+С подтверждениями на каждом шаге:
 
 ```bash
 git clone https://github.com/bkamuz/renga-bottles-linux.git
@@ -49,25 +49,26 @@ cd renga-bottles-linux
 ./install.sh
 ```
 
-Локально без вопросов (если репозиторий уже склонирован):
+Локально без вопросов (если проект уже скачан):
 
 ```bash
 ./install.sh -y
 ```
 
-Флаги: `--hasvk=no` (современный GPU), `--skip-renga`, `--skip-deps`, `--launch`.
+Параметры: `--hasvk=no` (современная видеокарта), `--skip-renga`, `--skip-deps`, `--launch`.
 
-Пошаговые скрипты — в `scripts/` (`install-components.sh`, `download-renga.sh`, `apply-bottle-config.sh`, `launch-renga.sh`).
+Отдельные шаги — в каталоге `scripts/` (`install-components.sh`, `download-renga.sh`, `apply-bottle-config.sh`, `launch-renga.sh`).
+
 ## Лицензии
 
-- **Этот репозиторий:** MIT (см. [LICENSE](LICENSE)) — только наши скрипты и конфиги.
-- **Renga:** коммерческий продукт Renga Software / ASCON. Установщик берите у вендора.
-- **vcrun / шрифты:** подтягивает winetricks с Microsoft; здесь не распространяются.
+- **Этот репозиторий:** MIT (см. [LICENSE](LICENSE)) — только наши скрипты и настройки.
+- **Renga:** коммерческий продукт Renga Software / ASCON. Установщик берите у разработчика.
+- **vcrun / шрифты:** скачивает winetricks с серверов Microsoft; здесь не распространяются.
 
 > [!WARNING]
-> **Guardant** (лицензирование Renga) в этой установке **не тестировался**. Работа с ключами / Control Center через Wine пока не проверена.
+> **Guardant** (лицензирование Renga) в этой установке **не тестировался**. Работа с ключами и службой Guardant через Wine пока не проверена.
 
-## Советы по хосту
+## Советы по системе
 
 1. Масштаб интерфейса Linux — **100%**. Дробный или 200% в тестах портил панели.
 2. В Renga оставьте аппаратное ускорение включённым (`EnableHardwareRenderingAcceleration=true`).
@@ -76,15 +77,15 @@ cd renga-bottles-linux
 ## Структура
 
 ```
-install.sh   единый установщик (-y / интерактив)
+install.sh   единый установщик (-y или с вопросами)
 configs/     dxvk.conf, Settings.ini, bottle.yml.template
-scripts/     шаги по отдельности + launch-renga
+scripts/     отдельные шаги и запуск
 docs/        TROUBLESHOOTING.md
 ```
 
 ## Отказ от ответственности
 
-Неофициальная инструкция. Renga ориентирована на Windows; совместимость с Wine — best effort и может ломаться на новых версиях. Для продакшена надёжнее Windows или VM.
+Неофициальная инструкция. Renga рассчитана на Windows; работа через Wine — без гарантий и может ломаться на новых версиях. Для серьёзной работы надёжнее Windows или виртуальная машина.
 
 ---
 

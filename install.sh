@@ -26,11 +26,11 @@ usage() {
   cat <<'EOF'
 Установка Renga Professional через Flatpak Bottles (проект renga-bottles-linux).
 
-Usage: install.sh [options]
+Использование: install.sh [параметры]
 
   -y, --yes, --all   Без вопросов: согласиться на все шаги
-  --hasvk=auto|yes|no   Vulkan HASVK (Iris 6100 / Broadwell: auto или yes)
-  --skip-renga       Не скачивать и не ставить MSI Renga
+  --hasvk=auto|yes|no   HASVK (Iris 6100 / Broadwell: auto или yes)
+  --skip-renga       Не скачивать и не ставить установщик Renga
   --skip-deps        Не ставить vcrun2022/corefonts/tahoma через winetricks
   --launch           После установки запустить Renga
   -h, --help         Справка
@@ -40,14 +40,14 @@ Usage: install.sh [options]
 
 Дополнительно:
   git clone https://github.com/bkamuz/renga-bottles-linux.git
-  cd renga-bottles-linux && ./install.sh        # интерактивно
+  cd renga-bottles-linux && ./install.sh        # с вопросами
   ./install.sh -y                               # локально без вопросов
 EOF
 }
 
 log() { printf '==> %s\n' "$*"; }
-warn() { printf 'WARN: %s\n' "$*" >&2; }
-die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+warn() { printf 'Внимание: %s\n' "$*" >&2; }
+die() { printf 'Ошибка: %s\n' "$*" >&2; exit 1; }
 
 ask_yn() {
   # ask_yn "Question?" default_y_or_n
@@ -73,7 +73,7 @@ for arg in "$@"; do
     --skip-deps) SKIP_DEPS=1 ;;
     --launch) LAUNCH_AFTER=1 ;;
     -h|--help) usage; exit 0 ;;
-    *) die "Unknown option: $arg (see --help)" ;;
+    *) die "Неизвестный параметр: $arg (см. --help)" ;;
   esac
 done
 
@@ -90,7 +90,7 @@ if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/scripts/install-components.sh" ]]; the
 elif [[ -f "$REPO_DIR/scripts/install-components.sh" ]]; then
   REPO_ROOT="$REPO_DIR"
 else
-  log "Клонирую репозиторий в $REPO_DIR ..."
+  log "Скачиваю проект в $REPO_DIR ..."
   if [[ -d "$REPO_DIR/.git" ]]; then
     git -C "$REPO_DIR" pull --ff-only || true
   else
@@ -103,12 +103,12 @@ fi
 
 chmod +x "$REPO_ROOT"/scripts/*.sh "$REPO_ROOT/install.sh" 2>/dev/null || true
 
-log "Репозиторий: $REPO_ROOT"
-log "Bottle: $BOTTLE_NAME  HASVK=$USE_HASVK  yes=$YES"
+log "Каталог проекта: $REPO_ROOT"
+log "Окружение: $BOTTLE_NAME  HASVK=$USE_HASVK  без вопросов=$YES"
 
 # --- Flatpak + Bottles ---
 if ! command -v flatpak >/dev/null 2>&1; then
-  die "Нужен flatpak. Установите: sudo apt install flatpak  (или пакет вашей ОС)"
+  die "Нужен Flatpak. Установите: sudo apt install flatpak  (или пакет вашей ОС)"
 fi
 
 if ! flatpak info com.usebottles.bottles >/dev/null 2>&1; then
@@ -133,19 +133,19 @@ log "Устанавливаю Wine-GE 8-26 и DXVK 2.4.1..."
 
 # --- Create bottle ---
 if [[ ! -d "$BOTTLE" ]]; then
-  if ask_yn "Создать bottle «$BOTTLE_NAME» (Application)?" y; then
-    log "Создаю bottle..."
+  if ask_yn "Создать окружение «$BOTTLE_NAME» в Bottles (тип: приложение)?" y; then
+    log "Создаю окружение..."
     bottles_cli new \
       --bottle-name "$BOTTLE_NAME" \
       --environment application \
       --arch win64 \
       --runner "$RUNNER_NAME" \
-      --dxvk "$DXVK_VER" || die "Не удалось создать bottle"
+      --dxvk "$DXVK_VER" || die "Не удалось создать окружение"
   else
-    die "Bottle не существует: $BOTTLE"
+    die "Окружение не существует: $BOTTLE"
   fi
 else
-  log "Bottle уже есть: $BOTTLE"
+  log "Окружение уже есть: $BOTTLE"
 fi
 
 # --- Download + install Renga ---
@@ -153,32 +153,32 @@ RENGA_EXE="$BOTTLE/drive_c/Program Files/Renga Professional/Renga.exe"
 if [[ "$SKIP_RENGA" -eq 1 ]]; then
   log "Пропуск установки Renga (--skip-renga)"
 elif [[ -f "$RENGA_EXE" ]]; then
-  log "Renga уже установлена в bottle"
-elif ask_yn "Скачать и установить Renga Professional (официальный ZIP, лицензия вендора)?" y; then
+  log "Renga уже установлена в окружении"
+elif ask_yn "Скачать и установить Renga Professional (официальный архив с сайта разработчика)?" y; then
   mkdir -p "$DOWNLOADS"
   ZIP="$DOWNLOADS/RengaProfessional.zip"
   if [[ ! -f "$ZIP" ]]; then
     log "Скачиваю $RENGA_ZIP_URL ..."
-    echo "Вы принимаете лицензию Renga Software / ASCON отдельно от этого скрипта."
+    echo "Лицензию Renga Software / ASCON вы принимаете отдельно от этого скрипта."
     curl -L --fail --progress-bar -o "$ZIP" "$RENGA_ZIP_URL"
   else
-    log "ZIP уже есть: $ZIP"
+    log "Архив уже есть: $ZIP"
   fi
   EXTRACT="$DOWNLOADS/RengaInstall"
   rm -rf "$EXTRACT"
   mkdir -p "$EXTRACT"
   unzip -qo "$ZIP" -d "$EXTRACT"
   MSI="$(find "$EXTRACT" -iname '*.msi' | head -1 || true)"
-  [[ -n "${MSI:-}" ]] || die "MSI не найден в архиве (проверьте структуру ZIP)"
-  log "Устанавливаю MSI: $MSI"
-  log "(окно установщика Wine может потребовать «Далее» вручную)"
+  [[ -n "${MSI:-}" ]] || die "Файл установщика (.msi) не найден в архиве"
+  log "Запускаю установщик: $MSI"
+  log "(может понадобиться нажать «Далее» в окне Wine)"
   bottles_cli run -b "$BOTTLE_NAME" -e "$MSI" || warn "Установщик завершился с кодом $? — проверьте, появился ли Renga.exe"
   if [[ ! -f "$RENGA_EXE" ]]; then
     # Alternate user folder names
     if find "$BOTTLE/drive_c/Program Files" -iname 'Renga.exe' 2>/dev/null | grep -q .; then
       log "Renga.exe найден"
     else
-      warn "Renga.exe не найден. Доустановите MSI из Bottles GUI, затем снова: ./install.sh -y --skip-renga"
+      warn "Renga.exe не найден. Доустановите из интерфейса Bottles, затем снова: ./install.sh -y --skip-renga"
     fi
   fi
 else
@@ -229,7 +229,7 @@ echo
 echo "Запуск:  renga"
 echo "Или:     $REPO_ROOT/scripts/launch-renga.sh"
 echo
-echo "Масштаб UI Linux лучше 100%. Лицензию Renga оформляйте отдельно у вендора."
+echo "Масштаб интерфейса Linux лучше держать на 100%."
 
 if [[ "$LAUNCH_AFTER" -eq 1 ]]; then
   log "Запускаю Renga..."
